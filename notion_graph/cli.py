@@ -1,19 +1,25 @@
 import argparse
+import sys
+
+from . import NOTION_VERSION, GraphParseError
 from .parser import Parser
-from . import NOTION_VERSION
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="notion-graph")
+    arg_parser = argparse.ArgumentParser(prog="notion-graph")
 
-    parser.add_argument('--page', '-p', help='Notion page ID', required=True)
-    parser.add_argument(
+    arg_parser.add_argument('--page', '-p', help='Notion page ID', required=True)
+    arg_parser.add_argument(
         '--token', '-t', help='Notion integration token', required=True)
-    parser.add_argument(
+    arg_parser.add_argument(
         '--out', '-o', help='Output path, e.g. `./graph_out.html`', required=False, default="./graph_out.html")
-    args = parser.parse_args()
+    args = arg_parser.parse_args()
     parser = Parser(NOTION_VERSION, args.token)
-    parser.parse(args.page)
+    try:
+        parser.parse(args.page)
+    except GraphParseError as error:
+        print(f"Error: {error}", file=sys.stderr)
+        sys.exit(1)
     parser.export_to_html(args.out)
 
 

@@ -64,6 +64,19 @@ network.prep_notebook()
 network.show("graph.html")
 ```
 
+`NotionGraph.nodes` and `NotionGraph.edges` expose the graph as plain records. Each node is a page or a database, and each edge is either a `contains` link (a child page, or a row of a database) or a `reference` link (a mention, a link to page, or a relation property).
+
+## 🔎 Reading the Graph
+
+| Mark                             | Meaning                                                    |
+| -------------------------------- | ---------------------------------------------------------- |
+| gray dot                         | page                                                       |
+| blue square                      | database                                                   |
+| line with an arrow               | the arrow points to a child page or to a row of a database |
+| dashed line                      | a mention, a link to page or a relation property           |
+
+When the integration cannot read a page or database, that item is left out and a warning lists it at the end of the run. If the root itself cannot be read, the command stops with an error instead of writing an empty graph.
+
 ## Testing Environment
 
 The testing page is [Notion-graph-view-demo](https://sund.notion.site/Notion-graph-view-Demo-856391c93ae64bd1b7ebf699ca0cd861). You can duplicate the page to your Notion account and run the project to test if everything goes well.
@@ -81,6 +94,13 @@ Running the project by:
 
 ```shell
 pdm run start -p <page_id> -t <notion_token> -o ./graph_out.html
+```
+
+Running the tests (they use an in-memory stand-in for the Notion API, so no token is needed):
+
+```shell
+pdm add --dev pytest
+pdm run pytest
 ```
 
 ## 🔗 Supported Links
